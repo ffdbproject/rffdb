@@ -1,0 +1,49 @@
+---
+title: "Analyzing Bangladesh Biodiversity with rffdb"
+output: rmarkdown::html_vignette
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## 1. Load the FFDB dataset once (cached offline)
+
+```{r eval = FALSE}
+library(rffdb)
+
+# Downloads /api/public/data-dump?format=json once and caches it locally for 24h
+df <- ffdb_load_dataset()
+nrow(df)
+head(df[, c("public_id", "scientific_name", "english_name", "category", "conservation_status")])
+```
+
+## 2. Summarize IUCN conservation status by category
+
+```{r eval = FALSE}
+table(
+  Status = ifelse(is.na(df$conservation_status), "NE", df$conservation_status),
+  Category = df$category
+)
+```
+
+## 3. Plot species coordinates on an interactive Leaflet map
+
+```{r eval = FALSE}
+library(leaflet)
+
+pts <- do.call(rbind, lapply(seq_len(nrow(df)), function(i) {
+  coords <- df$location_coordinates[[i]]
+  if (length(coords) == 0) return(NULL)
+  data.frame(
+    name = df$english_name[i] %||% df$scientific_name[i],
+    lat = vapply(coords, function(c) as.numeric(c$lat), numeric(1)),
+    lng = vapply(coords, function(c) as.numeric(c$lng), numeric(1)),
+    stringsAsFactors = FALSE
+  )
+}))
+
+leaflet(pts) |>
+  addTiles() |>
+  addCircleMarkers(~lng, ~lat, popup = ~name, radius = 5)
+```
