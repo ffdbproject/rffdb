@@ -1,0 +1,29 @@
+Package: rffdb
+Title: R Client for the Flora and Fauna Database of Bangladesh (FFDB)
+Version: 0.1.0
+Authors@R: person("FFDB", "Project", email = "contact@ffdb.bd", role = c("aut", "cre"))
+Description: Provides an R interface to the Flora and Fauna Database of Bangladesh
+    (FFDB) public REST API. Includes local disk caching, offline-first bulk dataset
+    loading, polite client-side rate limiting, and direct external image URLs.
+License: MIT + file LICENSE
+URL: https://ffdb.bd, https://github.com/ffdbproject/rffdb
+BugReports: https://github.com/ffdbproject/rffdb/issues
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.0
+Depends:
+    R (>= 4.1.0)
+Imports:
+    digest,
+    httr2,
+    jsonlite,
+    tools,
+    utils
+Suggests:
+    dplyr,
+    ggplot2,
+    knitr,
+    leaflet,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
